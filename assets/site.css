@@ -230,3 +230,6 @@ footer{background:#000;color:var(--mut);font-size:15px;padding:56px 0 32px;borde
 /* Taller: columnas en tablet y móvil (deben ir después de la regla base de .svc) */
 @media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.svc{grid-template-columns:1fr}}
+
+/* Foto del hero: el motociclista está a la derecha */
+.hero>img.hero-img{object-position:78% 45%}
