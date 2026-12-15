@@ -22,6 +22,13 @@ if (burger) {
 // Categorías: mostrar la categoría actual dentro de su fila de chips
 document.querySelectorAll(".chip-row .chip[aria-current]").forEach(c => { const r = c.parentNode; r.scrollLeft = c.offsetLeft - r.offsetLeft - 16; });
 
+// Botón flotante de WhatsApp: elegir ventas o taller
+const fab = $("fab"), fabw = $("fabw");
+if (fab && fabw) {
+  fab.addEventListener("click", e => { e.preventDefault(); const o = fabw.classList.toggle("open"); fab.setAttribute("aria-expanded", o); });
+  document.addEventListener("click", e => { if (!fabw.contains(e.target)) { fabw.classList.remove("open"); fab.setAttribute("aria-expanded", false); } });
+}
+
 // Menú: desplegable de Productos
 document.querySelectorAll(".dd").forEach(dd => {
   const t = dd.querySelector(".dd-t");

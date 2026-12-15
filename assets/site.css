@@ -321,3 +321,15 @@ footer{background:#000;color:var(--mut);font-size:15px;padding:56px 0 32px;borde
 @media(min-width:961px) and (max-width:1180px){.menu{gap:18px}.nav{gap:20px}}
 [hidden]{display:none!important}
 @media(max-width:700px){.tools{position:static}}
+
+/* Dos WhatsApp: ventas y taller */
+.wa2{flex-wrap:wrap}
+.wa2 .btn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;text-align:left}
+.wa2 .btn b{font-size:21px;letter-spacing:.04em}
+.fabw{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fabw .fab{position:static}
+.fab-m{display:none;flex-direction:column;gap:6px}
+.fabw.open .fab-m{display:flex}
+.fab-m a{display:block;background:#fff;color:#111;text-decoration:none;padding:10px 16px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4);border-left:4px solid var(--wa);font:600 16px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.03em}
+.fab-m a b{display:block;text-transform:uppercase;font-size:14px;color:#555;letter-spacing:.06em}
+.fab-m a:hover{background:#eafbf1}
