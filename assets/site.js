@@ -117,6 +117,14 @@ if (pd) {
   cta.prepend(btn); addLabel(btn, item.s);
 }
 
+// Botones de producto con datos propios (p. ej. la Dragster 300 del home)
+document.querySelectorAll("button.btn-add[data-item]").forEach(btn => {
+  const item = JSON.parse(btn.dataset.item); item.i = new URL(item.i, BASE).href;
+  btn.dataset.s = item.s; btn.dataset.name = item.b + " " + item.n;
+  btn.addEventListener("click", () => has(item.s) ? openCart() : add(item));
+  addLabel(btn, item.s);
+});
+
 // Panel del carrito
 const ui = document.createElement("div");
 ui.innerHTML = `<div class="cart-bg" id="cartBg"></div>
@@ -145,7 +153,7 @@ const msg = () => {
 const paint = () => {
   const n = cart.reduce((a, i) => a + i.q, 0), b = $("cartN");
   if (b) { b.textContent = n; b.hidden = !n; }
-  $("cartL").innerHTML = cart.map((i, k) => `<li><span class="ci">${i.i ? `<img src="${esc(i.i)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span><div class="cn"><small>${esc(i.b)}</small><a href="${esc(BASE + "producto/" + i.s + ".html")}">${esc(i.n)}</a><button type="button" data-rm="${k}">Quitar</button></div><div class="qty"><button type="button" data-d="${k}" aria-label="Menos">−</button><span>${i.q}</span><button type="button" data-u="${k}" aria-label="Más">+</button></div></li>`).join("");
+  $("cartL").innerHTML = cart.map((i, k) => `<li><span class="ci">${i.i ? `<img src="${esc(i.i)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span><div class="cn"><small>${esc(i.b)}</small><a href="${esc(BASE + (i.u || "producto/" + i.s + ".html"))}">${esc(i.n)}</a><button type="button" data-rm="${k}">Quitar</button></div><div class="qty"><button type="button" data-d="${k}" aria-label="Menos">−</button><span>${i.q}</span><button type="button" data-u="${k}" aria-label="Más">+</button></div></li>`).join("");
   $("cartE").hidden = !!cart.length; $("cartF").hidden = !cart.length;
   document.querySelectorAll(".btn-add").forEach(btn => addLabel(btn, btn.dataset.s));
 };
