@@ -16,6 +16,9 @@ if (burger) {
   menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
 }
 
+// Categorías: mostrar la categoría actual dentro de su fila de chips
+document.querySelectorAll(".chip-row .chip[aria-current]").forEach(c => { const r = c.parentNode; r.scrollLeft = c.offsetLeft - r.offsetLeft - 16; });
+
 // Aparición al hacer scroll
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12}) : null;
 document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
@@ -38,9 +41,10 @@ if (q && chips) {
     cards.forEach(([c, txt]) => { const ok = !t || txt.includes(t); c.hidden = !ok; });
     document.querySelectorAll("#cats .sec").forEach(s => {
       const vis = s.querySelectorAll(".card:not([hidden])").length;
-      const show = (cur === "all" || s.dataset.cat === cur) && vis > 0;
+      const show = (cur === "all" || s.dataset.cat === cur || s.dataset.group === cur) && vis > 0;
       s.hidden = !show; if (show) n += vis;
     });
+    document.querySelectorAll("#cats .grp").forEach(g => { g.hidden = !g.querySelector(".sec:not([hidden])"); });
     $("count").textContent = n + (n === 1 ? " producto" : " productos");
     $("empty").hidden = n > 0;
   };
@@ -51,8 +55,11 @@ if (q && chips) {
     run();
   });
   q.addEventListener("input", run);
-  const h = location.hash.slice(1);
-  const pre = h && chips.querySelector(`[data-k="${CSS.escape(h)}"]`);
-  if (pre) pre.click();
+  const fromHash = () => {
+    const h = location.hash.slice(1);
+    const pre = h && chips.querySelector(`[data-k="${CSS.escape(h)}"]`);
+    if (pre) { pre.click(); pre.scrollIntoView({block: "nearest", inline: "center"}); }
+  };
+  addEventListener("hashchange", fromHash); fromHash();
 }
 }

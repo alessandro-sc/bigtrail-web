@@ -133,8 +133,6 @@ header.solid,header.always{background:rgba(6,6,7,.96);box-shadow:0 3px 0 var(--c
 .split.rev .pic{order:2}
 .split .pic{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
 .split.rev .pic{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
-@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.svc{grid-template-columns:1fr}}
 @media(max-width:860px){.split{grid-template-columns:1fr}.split .pic,.split.rev .pic{order:0;min-height:300px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}}
 .nums{display:flex;flex-wrap:wrap;gap:36px;margin-top:12px}
 .nums div{font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
@@ -208,3 +206,26 @@ footer{background:#000;color:var(--mut);font-size:15px;padding:56px 0 32px;borde
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.ticker div{animation:none}.reveal{opacity:1;transform:none;transition:none}.card,.tile img{transition:none}}
 .menu .btn{padding:12px 34px 12px 30px}
 @media(max-width:700px){.hero::before{background:linear-gradient(0deg,rgba(6,6,7,.96) 0%,rgba(6,6,7,.7) 55%,rgba(6,6,7,.35) 100%)}}
+
+/* División de categorías: Para la moto / Para el motero */
+.cat-group+.cat-group{margin-top:56px}
+.cat-group-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px;padding-bottom:12px;border-bottom:3px solid var(--r)}
+.cat-group-h h3{font-size:clamp(30px,4vw,44px)}
+.cat-group-h p{margin:0;color:var(--mut);flex:1 1 18em}
+.cat-group-h a{color:var(--cy);font:600 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.grp+.grp{margin-top:24px}
+.grp-h{margin-bottom:28px;padding-bottom:14px;border-bottom:3px solid var(--r)}
+.grp-h h2{font-size:clamp(36px,5vw,64px)}
+.chip-groups{flex-direction:column;gap:8px;overflow:visible}
+.chip-row{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chip-lbl{flex:none;padding:0 6px 0 0;color:var(--cy);font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.chip-g{border-color:var(--cy);color:var(--cy)}
+.chip-g[aria-pressed=true]{color:#fff}
+@media(max-width:560px){
+  .cat-group-h a{margin-left:auto}
+  .chip{min-height:40px;padding:8px 13px;font-size:14px}
+}
+
+/* Taller: columnas en tablet y móvil (deben ir después de la regla base de .svc) */
+@media(max-width:960px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.svc{grid-template-columns:1fr}}
