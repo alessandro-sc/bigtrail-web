@@ -357,3 +357,13 @@ footer{background:#000;color:var(--mut);font-size:15px;padding:56px 0 32px;borde
 @media(max-width:960px){.ij-grid{grid-template-columns:1fr}.ij-pics{order:-1}.ij-main{width:min(100%,520px)}}
 @media(max-width:560px){.ij-specs div{padding:10px 12px}.ij-specs dd{font-size:14px}.ij .cta .btn{width:100%}}
 @media(max-width:340px){.ij-specs{grid-template-columns:1fr}}
+
+/* Taller: marcas con las que trabajamos */
+.tbrands{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 36px}
+.tbrands span{font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-right:6px}
+.tbrands b{font:400 22px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:8px 14px;border:1px solid #33373b;background:var(--k2)}
+
+/* Marcas destacadas */
+.brand-tile{position:relative}
+.brand-tile.top{border-color:var(--r)}
+.brand-tile .badge{position:absolute;top:8px;left:8px;z-index:2;background:var(--r);color:#fff;padding:4px 10px;font:600 13px "Barlow Condensed",sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.06em}
