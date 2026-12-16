@@ -349,7 +349,7 @@ footer{background:#000;color:var(--mut);font-size:15px;padding:56px 0 32px;borde
 .ij .cta{display:flex;flex-wrap:wrap;gap:12px}
 .ij-note{margin:14px 0 0;font-size:13px;color:var(--mut)}
 .ij-pics{display:flex;flex-direction:column;align-items:center;gap:18px}
-.ij-main{width:min(100%,580px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.ij-main{width:min(100%,580px);height:auto;box-shadow:0 30px 60px rgba(0,0,0,.55);border-bottom:4px solid var(--r)}
 .ij-det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
 .ij-det figure{margin:0;position:relative}
 .ij-det img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;height:auto}
