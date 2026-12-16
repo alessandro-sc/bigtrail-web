@@ -49,9 +49,13 @@ document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.clas
 // Home: 10 productos aleatorios
 const feat = $("feat");
 if (feat && window.BT_PRODUCTS) {
-  const all = window.BT_PRODUCTS.slice();
-  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-  feat.innerHTML = all.slice(0, 8).map(([brand, name, img, slug, cat, wa]) => `<article class="card"><a class="ph" href="producto/${esc(slug)}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(window.BT_IMG + img)}" alt=""><span class="fb"><b>${esc(brand)}</b><i>${esc(cat)}</i></span></a><div class="cb"><span class="brand">${esc(brand)}</span><h4><a href="producto/${esc(slug)}.html">${esc(name)}</a></h4><a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener" aria-label="Cotizar ${esc(brand + " " + name)} por WhatsApp"><svg><use href="#wa"/></svg>Cotizar</a></div></article>`).join("");
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Prioriza las marcas más vendidas y destacadas: 6 de ellas + 2 del resto del catálogo
+  const TOP = ["SW-Motech", "Motoz", "Barkbusters", "EBC Brakes", "DoubleTake"];
+  const top = shuffle(window.BT_PRODUCTS.filter(p => TOP.includes(p[0])));
+  const rest = shuffle(window.BT_PRODUCTS.filter(p => !TOP.includes(p[0])));
+  const pick = top.slice(0, 6).concat(rest.slice(0, 2));
+  feat.innerHTML = pick.map(([brand, name, img, slug, cat, wa]) => `<article class="card"><a class="ph" href="producto/${esc(slug)}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(window.BT_IMG + img)}" alt=""><span class="fb"><b>${esc(brand)}</b><i>${esc(cat)}</i></span></a><div class="cb"><span class="brand">${esc(brand)}</span><h4><a href="producto/${esc(slug)}.html">${esc(name)}</a></h4><a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener" aria-label="Cotizar ${esc(brand + " " + name)} por WhatsApp"><svg><use href="#wa"/></svg>Cotizar</a></div></article>`).join("");
 }
 
 // Catálogo: búsqueda, filtros por categoría/grupo y por marca (#marca-<slug>)
