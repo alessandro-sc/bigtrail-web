@@ -349,11 +349,11 @@ footer{background:#000;color:var(--mut);font-size:15px;padding:56px 0 32px;borde
 .ij .cta{display:flex;flex-wrap:wrap;gap:12px}
 .ij-note{margin:14px 0 0;font-size:13px;color:var(--mut)}
 .ij-pics{display:flex;flex-direction:column;align-items:center;gap:18px}
-.ij-main{width:min(100%,420px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.ij-main{width:min(100%,580px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
 .ij-det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
 .ij-det figure{margin:0;position:relative}
 .ij-det img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;height:auto}
 .ij-det figcaption{position:absolute;left:0;bottom:0;right:0;padding:6px 8px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:960px){.ij-grid{grid-template-columns:1fr}.ij-pics{order:-1}.ij-main{width:min(70%,360px)}}
+@media(max-width:960px){.ij-grid{grid-template-columns:1fr}.ij-pics{order:-1}.ij-main{width:min(100%,520px)}}
 @media(max-width:560px){.ij-specs div{padding:10px 12px}.ij-specs dd{font-size:14px}.ij .cta .btn{width:100%}}
 @media(max-width:340px){.ij-specs{grid-template-columns:1fr}}
