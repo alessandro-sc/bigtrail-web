@@ -7,6 +7,11 @@ const BASE = new URL("../", (document.currentScript && document.currentScript.sr
 const WA_NUM = "51966406202";
 document.querySelectorAll(".yr").forEach(e => e.textContent = new Date().getFullYear());
 
+// Imágenes que no cargan: muestran la tarjeta de marca en su lugar (sin atributos onerror, por la CSP)
+const imgFail = img => { const ph = img.closest(".ph"); if (ph) ph.classList.add("noimg"); else if (img.closest(".ci")) img.remove(); };
+addEventListener("error", e => { if (e.target && e.target.tagName === "IMG") imgFail(e.target); }, true);
+document.querySelectorAll("img").forEach(img => { if (img.complete && !img.naturalWidth && img.getAttribute("src")) imgFail(img); });
+
 // Header sólido al hacer scroll
 const hd = $("top");
 const onScroll = () => hd && hd.classList.toggle("solid", scrollY > 40);
@@ -46,7 +51,7 @@ const feat = $("feat");
 if (feat && window.BT_PRODUCTS) {
   const all = window.BT_PRODUCTS.slice();
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
-  feat.innerHTML = all.slice(0, 8).map(([brand, name, img, slug, cat, wa]) => `<article class="card"><a class="ph" href="producto/${esc(slug)}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(window.BT_IMG + img)}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fb"><b>${esc(brand)}</b><i>${esc(cat)}</i></span></a><div class="cb"><span class="brand">${esc(brand)}</span><h4><a href="producto/${esc(slug)}.html">${esc(name)}</a></h4><a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener" aria-label="Cotizar ${esc(brand + " " + name)} por WhatsApp"><svg><use href="#wa"/></svg>Cotizar</a></div></article>`).join("");
+  feat.innerHTML = all.slice(0, 8).map(([brand, name, img, slug, cat, wa]) => `<article class="card"><a class="ph" href="producto/${esc(slug)}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(window.BT_IMG + img)}" alt=""><span class="fb"><b>${esc(brand)}</b><i>${esc(cat)}</i></span></a><div class="cb"><span class="brand">${esc(brand)}</span><h4><a href="producto/${esc(slug)}.html">${esc(name)}</a></h4><a class="btn btn-wa" href="${esc(wa)}" target="_blank" rel="noopener" aria-label="Cotizar ${esc(brand + " " + name)} por WhatsApp"><svg><use href="#wa"/></svg>Cotizar</a></div></article>`).join("");
 }
 
 // Catálogo: búsqueda, filtros por categoría/grupo y por marca (#marca-<slug>)
@@ -84,7 +89,17 @@ if (q && chips) {
 
 // Carrito de cotización (se guarda en este navegador y se envía por WhatsApp)
 const KEY = "bt_cart_v1";
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+const SAFE_SLUG = /^[a-z0-9-]{1,120}$/;
+const load = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if (!Array.isArray(raw)) return [];
+    // Solo se aceptan artículos con forma válida (evita datos manipulados en localStorage)
+    return raw.filter(i => i && typeof i === "object" && SAFE_SLUG.test(i.s) && typeof i.b === "string" && typeof i.n === "string")
+      .slice(0, 100)
+      .map(i => ({s: i.s, b: i.b.slice(0, 80), n: i.n.slice(0, 160), i: /^https?:\/\//.test(i.i) || /^img\//.test(i.i) ? String(i.i) : "", u: typeof i.u === "string" && /^[a-z0-9\/._#-]+$/i.test(i.u) && !/^\/\/|:/.test(i.u) ? i.u : undefined, q: Math.min(99, Math.max(1, parseInt(i.q, 10) || 1))}));
+  } catch (e) { return []; }
+};
 let cart = load();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} paint(); };
 const has = s => cart.some(i => i.s === s);
@@ -153,14 +168,14 @@ const msg = () => {
 const paint = () => {
   const n = cart.reduce((a, i) => a + i.q, 0), b = $("cartN");
   if (b) { b.textContent = n; b.hidden = !n; }
-  $("cartL").innerHTML = cart.map((i, k) => `<li><span class="ci">${i.i ? `<img src="${esc(i.i)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span><div class="cn"><small>${esc(i.b)}</small><a href="${esc(BASE + (i.u || "producto/" + i.s + ".html"))}">${esc(i.n)}</a><button type="button" data-rm="${k}">Quitar</button></div><div class="qty"><button type="button" data-d="${k}" aria-label="Menos">−</button><span>${i.q}</span><button type="button" data-u="${k}" aria-label="Más">+</button></div></li>`).join("");
+  $("cartL").innerHTML = cart.map((i, k) => `<li><span class="ci">${i.i ? `<img src="${esc(i.i)}" alt="" loading="lazy">` : ""}</span><div class="cn"><small>${esc(i.b)}</small><a href="${esc(BASE + (i.u || "producto/" + i.s + ".html"))}">${esc(i.n)}</a><button type="button" data-rm="${k}">Quitar</button></div><div class="qty"><button type="button" data-d="${k}" aria-label="Menos">−</button><span>${i.q}</span><button type="button" data-u="${k}" aria-label="Más">+</button></div></li>`).join("");
   $("cartE").hidden = !!cart.length; $("cartF").hidden = !cart.length;
   document.querySelectorAll(".btn-add").forEach(btn => addLabel(btn, btn.dataset.s));
 };
 $("cartL").addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.rm) cart.splice(+t.dataset.rm, 1);
-  else if (t.dataset.u) cart[+t.dataset.u].q++;
+  else if (t.dataset.u) cart[+t.dataset.u].q = Math.min(99, cart[+t.dataset.u].q + 1);
   else if (t.dataset.d) { const i = cart[+t.dataset.d]; if (--i.q < 1) cart.splice(+t.dataset.d, 1); }
   save();
 });
